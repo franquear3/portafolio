@@ -214,6 +214,8 @@ a.screen:hover video.hov,a.screen:focus-visible video.hov{opacity:1}
     </a>
   </nav>
 
+  <div id="reel-musica" data-view="musica"></div>
+
   <div class="bar" data-view="musica">
     <div class="tabs" role="group">
       <button type="button" data-f="all" aria-pressed="true" data-i="fall">Todo</button>
@@ -232,6 +234,7 @@ a.screen:hover video.hov,a.screen:focus-visible video.hov{opacity:1}
   <main class="grid" id="grid" data-view="musica"></main>
 
   <section class="sec" data-view="youtube">
+    <div id="reel-youtube"></div>
     <div class="bar">
     <div class="tabs" role="group">
       <button type="button" data-f="all" aria-pressed="true" data-i="fall">Todo</button>
@@ -249,6 +252,7 @@ a.screen:hover video.hov,a.screen:focus-visible video.hov{opacity:1}
   </section>
 
   <section class="sec" data-view="empresas">
+    <div id="reel-empresas"></div>
     <div class="tabs" role="group">
       <button type="button" data-f="all" aria-pressed="true" data-i="fall">Todo</button>
       <button type="button" data-f="reel" aria-pressed="false">Reels</button>
@@ -260,6 +264,7 @@ a.screen:hover video.hov,a.screen:focus-visible video.hov{opacity:1}
   </section>
 
   <section class="sec" data-view="propios">
+    <div id="reel-propios"></div>
     <div class="grid" id="grid-edits"></div>
   </section>
 
@@ -277,7 +282,7 @@ a.screen:hover video.hov,a.screen:focus-visible video.hov{opacity:1}
 /* vy = miles de vistas en YouTube, redondeadas hacia abajo (consultadas el 2026-12-29); solo se ponen de 10 mil en adelante */
 /* a = texto en español; ae = texto en inglés (si falta, se usa a: nombres de artistas, títulos) */
 const P = [
- {n:"23",id:"FjoQgfX0CP4",d:"2026-11-05",t:"La Pvta Fama",a:"Timmynadamas",r:["dir","edit","vfx"],feat:1},
+ {n:"23",id:"FjoQgfX0CP4",d:"2026-11-05",t:"La Pvta Fama",a:"Timmynadamas",r:["dir","edit","vfx"]},
  {n:"01",id:"fx11USX2IJU",vy:223,d:"2025-05-07",t:"Tu Fan",a:"RAFIK",r:["edit","vfx","color"]},
  {n:"03",id:"V3TvaHJelto",vy:76,d:"2026-01-05",t:"Suerte",a:"Quake55 x Zay",r:["dir"]},
  {n:"05",id:"LzsLM_tdw_Y",vy:57,d:"2026-04-07",t:"La City",a:"Maicol La M, Oplus, El H, Piri Blackboy",r:["vfx"]},
@@ -297,7 +302,7 @@ const P = [
  {n:"19",id:"cf4FZacLbkM",d:"2025-09-11",t:"Obvio Mani",a:"Big G · visualizer",r:["dir","edit","vfx"]}
 ];
 const E = [
- {n:"e1",ig:"DfQsXjnB3Yu",d:"2026-11-02",t:"Black Clover",a:"Somewhere I Belong",r:["edit","vfx"],feat:1},
+ {n:"e1",ig:"DfQsXjnB3Yu",d:"2026-11-02",t:"Black Clover",a:"Somewhere I Belong",r:["edit","vfx"]},
  {n:"e8",ig:"Df8qlATBYHE",d:"2026-11-15",t:"Evangelion",a:"Fly Me to the Moon · TouchDesigner",r:["edit","vfx"]},
  {n:"e6",ig:"DfVtTUVOaBL",d:"2026-11-04",t:"Chihiro",a:"Visualizer lofi · TouchDesigner",ae:"Lo-fi visualizer · TouchDesigner",r:["edit","vfx"]},
  {n:"e2",ig:"DfI7AukRqwo",d:"2026-10-30",t:"Death Note",a:"An Ending In Itself",r:["edit","vfx"]},
@@ -309,7 +314,7 @@ const E = [
    El orden de la lista es el de "Selección". noh = sin preview al pasar el mouse */
 /* YouTube: id = video de YouTube (vacío hasta tener el link); v = video local que se reproduce en la página; sin clip, la tarjeta usa la miniatura de YouTube */
 const Y = [
- {n:"y6",k:"intro",id:"",v:"clips/y6-full.mp4",d:"2026-11-18",t:"Intro Roblox",a:"Intro de 20 s para youtuber de Roblox",ae:"20-second intro for a Roblox YouTuber",r:["edit","motion"],feat:1},
+ {n:"y6",k:"intro",id:"",v:"clips/y6-full.mp4",d:"2026-11-18",t:"Intro Roblox",a:"Intro de 20 s para youtuber de Roblox",ae:"20-second intro for a Roblox YouTuber",r:["edit","motion"]},
  {n:"yp3",noh:1,id:"oQNxuf9h1U0",vy:318,d:"2026-11-28",t:"No hagas lo que Rubi dice",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit","motion"],yt:1},
  {n:"yt1",noh:1,id:"SG5T_J4Se0w",vy:20,d:"2026-12-24",t:"Skyrim convirtió explorar en seguir una flecha",a:"Canal TAV - Todo RPGs · Skyrim",ae:"TAV - Todo RPGs channel · Skyrim",r:["edit","motion"],yt:1},
  {n:"y2",id:"SNtI6nNtsAU",vy:91,d:"2026-11-11",t:"No toques el agua",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
@@ -332,7 +337,7 @@ const YS = [
 /* ext:1 = abre en YouTube en vez de aquí, por si un reclamo de música bloquea el reproductor incrustado */
 /* Empresas: id = YouTube (oculto); ig = Instagram; v = preview local (clips/b-*.mp4); vis = vistas para las tarjetas sin preview */
 const BH = [
- {n:"b-808",k:"camp",clip:1,ig:"DY-wx6wP346",vis:"11",d:"2026-05-25",t:"808 Fest",a:"ENMED · clip del festival",ae:"ENMED · festival clip",r:["ia"],feat:1},
+ {n:"b-808",k:"camp",clip:1,ig:"DY-wx6wP346",vis:"11",d:"2026-05-25",t:"808 Fest",a:"ENMED · clip del festival",ae:"ENMED · festival clip",r:["ia"]},
  {n:"bt",k:"inst",id:"lTs8BCdVcco",d:"2026-05-08",t:"Terridata",a:"Pitch institucional · aprobado en 2 alcaldías",ae:"Institutional pitch · approved by 2 city governments",r:["edit","motion"]},
  {n:"b-cir",k:"camp",clip:1,ig:"DYNboLMty_T",vis:"32",d:"2026-05-15",t:"Cirkus",a:"Calzado · campaña Hell of Flowers",ae:"Footwear · Hell of Flowers campaign",r:["edit"]},
 ];
@@ -345,10 +350,18 @@ const B = [
  {n:"b-zo9",id:"nEU7TedqmoY",d:"2025-11-06",t:"Rejuvenecimiento facial",te:"Facial rejuvenation",a:"Zoul · cirugía plástica",ae:"Zoul · plastic surgery",r:["edit","motion"]}
 ];
 
+/* demoreel de cada sección: clips/<n>.mp4 = bucle de la portada, <n>-full.mp4 = el que se abre; s = segundos */
+const REELS = {
+ musica:{n:"dmu",s:25,r:["dir","edit","vfx","color"]},
+ youtube:{n:"dyt",s:17,r:["edit","motion"]},
+ empresas:{n:"dem",s:16,r:["edit","motion","color"]},
+ propios:{n:"dpr",s:17,r:["edit","vfx"]}
+};
+
 /* textos de la interfaz */
 const T = {
  es:{tools:"Premiere Pro · After Effects · Blender · TouchDesigner · DaVinci Resolve (color) · Hasta 6K",title:"Pato Productions — Edición y dirección",back:"← Volver al inicio",d1c:"Dirección · edición · VFX",d1t:"Videos <em>musicales</em>",d2c:"Edición para creadores",d3c:"Reels · campañas",d3t:"Em<em>presas</em>",d4c:"Fan edits · anime · series",d4t:"Proyectos <em>propios</em>",
-  fall:"Todo",klong:"Largos",kcamp:"Campañas y eventos",kinst:"Institucional",prev:"Anterior",next:"Siguiente",kshort:"Shorts / Clips",copy:"Copiar",copied:"Copiado",fdir:"Dirección",fedit:"Edición",fmon:"Montaje",sbest:"Selección",snew:"Recientes",work:"Trabajemos <em>juntos</em>",mail:"Correo",
+  fall:"Todo",klong:"Largos",kcamp:"Campañas y eventos",kinst:"Institucional",prev:"Anterior",reel:"Demoreel",reelsub:"Lo mejor de esta sección en",next:"Siguiente",kshort:"Shorts / Clips",copy:"Copiar",copied:"Copiado",fdir:"Dirección",fedit:"Edición",fmon:"Montaje",sbest:"Selección",snew:"Recientes",work:"Trabajemos <em>juntos</em>",mail:"Correo",
   ig:"Ver en Instagram",ytx:"Ver en YouTube",play:"Reproducir",views:v=>v+" mil vistas",close:"Cerrar ✕",
   mes:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
   rl:{dir:"Dirección",edit:"Edición",vfx:"VFX",color:"Color",mon:"Montaje",cam:"Segunda cámara",motion:"Motion graphics",ia:"Edición con IA",subs:"Subtítulos ES/EN"},
@@ -358,7 +371,7 @@ const T = {
    propios:["Proyectos <em>propios</em>","Fan edits sobre anime, cine y series, hechos con material de terceros."],
    empresas:["Contenido para <em>marcas</em>","Reels, campañas e institucional: no solo mostrar el producto, sino que el público quiera ser parte de la marca."]}},
  en:{tools:"Premiere Pro · After Effects · Blender · TouchDesigner · DaVinci Resolve (color) · Up to 6K",title:"Pato Productions — Video Editor & Director",back:"← Back to home",d1c:"Direction · editing · VFX",d1t:"Music <em>videos</em>",d2c:"Editing for creators",d3c:"Reels · campaigns",d3t:"<em>Brands</em>",d4c:"Fan edits · anime · series",d4t:"Personal <em>projects</em>",
-  fall:"All",klong:"Long-form",kcamp:"Campaigns & events",kinst:"Corporate",prev:"Previous",next:"Next",kshort:"Shorts / Clips",copy:"Copy",copied:"Copied",fdir:"Direction",fedit:"Editing",fmon:"Cut / Montage",sbest:"Selected",snew:"Recent",work:"Let’s work <em>together</em>",mail:"Email",
+  fall:"All",klong:"Long-form",kcamp:"Campaigns & events",kinst:"Corporate",prev:"Previous",reel:"Demo reel",reelsub:"The best of this section in",next:"Next",kshort:"Shorts / Clips",copy:"Copy",copied:"Copied",fdir:"Direction",fedit:"Editing",fmon:"Cut / Montage",sbest:"Selected",snew:"Recent",work:"Let’s work <em>together</em>",mail:"Email",
   ig:"View on Instagram",ytx:"Watch on YouTube",play:"Play",views:v=>v+"K views",close:"Close ✕",
   mes:["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],
   rl:{dir:"Direction",edit:"Editing",vfx:"VFX",color:"Color",mon:"Cut / Montage",cam:"Second camera",motion:"Motion graphics",ia:"AI editing",subs:"ES/EN captions"},
@@ -375,7 +388,7 @@ let L=(()=>{const q=new URLSearchParams(location.search).get("lang");if(q==="en"
   return (navigator.language||"es").toLowerCase().startsWith("es")?"es":"en";})();
 
 const fmt=d=>{const [y,m]=d.split("-");return `${T[L].mes[+m-1]} ${y}`;};
-const card=(p,url,where,media,kind)=>{const t=L==="en"&&p.te?p.te:p.t,vw=p.vy||p.vis;return `<article data-ext="${p.ext?1:""}" data-kind="${p.k||kind}" class="piece${p.feat?" feature":""}${p.yt?" yt":""}" data-r="${p.r.join(" ")}" data-d="${p.d}">
+const card=(p,url,where,media,kind)=>{const t=L==="en"&&p.te?p.te:p.t,vw=p.vy||p.vis;return `<article data-ext="${p.ext?1:""}" data-kind="${p.k||kind}" class="piece${p.yt?" yt":""}" data-r="${p.r.join(" ")}" data-d="${p.d}">
     ${url?`<a class="screen" href="${url}" target="_blank" rel="noopener" aria-label="${t}, ${where}">${media}<span class="open">${where===T[L].play?"▶\uFE0E "+where:where+" ↗"}</span></a>`:`<div class="screen">${media}</div>`}
     <div class="meta">
       <h2>${t}</h2><span class="date">${fmt(p.d)}${vw?`<b>${T[L].views(vw)}</b>`:""}</span>
@@ -394,6 +407,15 @@ const render=(list,kind)=>list.map(p=>{
     :`<video src="clips/${p.n}.mp4" poster="clips/${p.n}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>`;
   return card(p,url,where,media,kind);}).join("");
 
+const reelCard=x=>`<article class="piece feature">
+    <a class="screen" href="clips/${x.n}-full.mp4" aria-label="${T[L].reel}, ${T[L].play}"><video src="clips/${x.n}.mp4" poster="clips/${x.n}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="open">▶\uFE0E ${T[L].play}</span></a>
+    <div class="meta">
+      <h2>${T[L].reel}</h2>
+      <p class="artist">${T[L].reelsub} ${x.s} s</p>
+      <ul class="roles">${x.r.map(k=>`<li class="${k}">${T[L].rl[k]}</li>`).join("")}</ul>
+    </div>
+  </article>`;
+
 /* solo se descargan y reproducen los loops visibles, para que la página no pese; con "reducir movimiento" quedan las portadas */
 const still=matchMedia("(prefers-reduced-motion:reduce)");
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still.matches){const pr=v.play();if(pr)pr.catch(()=>{});}else v.pause();}),{threshold:.25});
@@ -406,6 +428,8 @@ const drawn=new Set();
 const draw=v=>{
   if(!SECTIONS[v]||drawn.has(v))return;
   drawn.add(v);
+  const box=document.getElementById("reel-"+v);box.querySelectorAll("video").forEach(x=>io.unobserve(x));
+  box.innerHTML=reelCard(REELS[v]);io.observe(box.querySelector("video"));
   SECTIONS[v].forEach(([id,list,kind])=>{
     const g=document.getElementById(id);g.querySelectorAll("video").forEach(x=>io.unobserve(x));g.innerHTML=render(list,kind);
     [...g.children].forEach((el,i)=>{el.dataset.i=i;});
@@ -425,7 +449,7 @@ const apply=v=>{
     [...g.children].sort((x,y)=>best?x.dataset.i-y.dataset.i:y.dataset.d.localeCompare(x.dataset.d)).forEach(el=>{
       const on=f==="all"||el.dataset.kind===f||el.dataset.r.split(" ").includes(f);
       el.hidden=!on;if(on)n++;
-      el.classList.toggle("feature",best&&el.dataset.i==="0");g.appendChild(el);
+      g.appendChild(el);
       const x=el.querySelector("video:not(.hov)");if(x){io.unobserve(x);io.observe(x);}
     });
     g.hidden=!n;
