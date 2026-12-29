@@ -38,6 +38,7 @@ a{color:inherit;text-decoration:none}
 .mast .cap{color:var(--brass)}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:1.02;letter-spacing:-.01em;margin:6px 0 0;text-wrap:balance}
 h1 em{font-style:italic;font-weight:400}
+.tools{font:400 11px/1.8 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ash);margin:0}
 .disc{font-family:var(--sans);font-size:15px;color:var(--ash);margin:0;max-width:52ch}
 
 /* selector de idioma */
@@ -91,7 +92,11 @@ footer h4 em{font-style:italic}
 footer h4{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1;margin:0}
 .contact{display:flex;flex-wrap:wrap;gap:16px 40px}
 .contact div{display:flex;flex-direction:column;gap:4px}
-.contact span{font:400 17px var(--sans);color:var(--paper);user-select:all}
+.contact .row{display:flex;flex-direction:row;align-items:center;gap:14px}
+.contact a,.contact .val{font:400 17px var(--sans);color:var(--paper);background:none;border:0;border-bottom:1px solid var(--rule);padding:6px 0;cursor:pointer;transition:color .2s,border-color .2s}
+.contact a:hover,.contact .val:hover{color:var(--brass);border-bottom-color:var(--brass)}
+.contact .copy{font:400 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ash);background:none;border:1px solid var(--rule);padding:8px 10px;cursor:pointer;transition:color .2s,border-color .2s}
+.contact .copy:hover,.contact .copy.ok{color:var(--brass);border-color:var(--brass)}
 .contact span.cap{font:400 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brass);user-select:none}
 
 @media (max-width:640px){.mast,footer{grid-template-columns:1fr}@media (prefers-reduced-motion:reduce){.screen video{display:none}.screen video,.screen img,.open{transition:none}}}
@@ -106,7 +111,7 @@ a.screen:hover video.hov,a.screen:focus-visible video.hov{opacity:1}
 .door{position:relative;display:block;aspect-ratio:4/5;min-width:0;width:100%;overflow:hidden;background:var(--ink-2)}
 .door video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.9);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s}
 .door:hover video,.door:focus-visible video{transform:scale(1.03);filter:saturate(1) brightness(.92)}
-.door::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,11,10,.9),rgba(12,11,10,.35) 35%,rgba(12,11,10,0) 60%)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,11,10,.96),rgba(12,11,10,.82) 24%,rgba(12,11,10,.45) 48%,rgba(12,11,10,0) 72%)}
 .door-txt{z-index:1;position:absolute;left:28px;right:28px;bottom:28px;display:flex;flex-direction:column;gap:10px}
 .door-txt .cap{color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .door{container-type:inline-size}
@@ -121,7 +126,7 @@ a.screen:hover video.hov,a.screen:focus-visible video.hov{opacity:1}
 /* empresas: reels verticales */
 .grid.vert{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:48px 24px}
 .vert .screen{aspect-ratio:9/16}
-#grid-b,#grid-ys{margin-top:56px}
+#grid-b{margin-top:56px}
 .vert .piece.feature{grid-column:auto}
 .vert h2{font-size:clamp(20px,1.8vw,24px)}
 .vert .meta{grid-template-columns:minmax(0,1fr)}
@@ -154,6 +159,7 @@ a.screen:hover .stat b{color:var(--brass)}
     </div>
     <h1 id="h1">Edición <em>&amp;</em> dirección</h1>
     <p class="disc" id="disc">Escoge qué quieres ver.</p>
+    <p class="tools">Premiere Pro · After Effects · TouchDesigner</p>
     <a class="back cap" href="#" hidden data-i="back">← Volver al inicio</a>
   </header>
 
@@ -194,6 +200,12 @@ a.screen:hover .stat b{color:var(--brass)}
   <main class="grid" id="grid" data-view="musica"></main>
 
   <section class="sec" id="youtube" data-view="youtube">
+    <div class="tabs" role="group">
+      <button type="button" data-k="all" aria-pressed="true" data-i="fall">Todo</button>
+      <button type="button" data-k="long" aria-pressed="false" data-i="klong">Largos</button>
+      <button type="button" data-k="short" aria-pressed="false" data-i="kshort">Shorts / Clips</button>
+      <button type="button" data-k="bts" aria-pressed="false">BTS</button>
+    </div>
     <div class="grid" id="grid-yt"></div>
     <div class="grid vert" id="grid-ys"></div>
   </section>
@@ -210,14 +222,15 @@ a.screen:hover .stat b{color:var(--brass)}
   <footer>
     <div class="sign"><img src="logo.png" alt="" width="88" height="96"><h4 data-i="work">Trabajemos <em>juntos</em></h4></div>
     <div class="contact">
-      <div><span class="cap">Instagram</span><span>@patomino05</span></div>
-      <div><span class="cap" data-i="mail">Correo</span><span>franquear3@gmail.com</span></div>
-      <div><span class="cap">Discord</span><span>franquear</span></div>
+      <div><span class="cap">Instagram</span><div class="row"><a href="https://www.instagram.com/patomino05/" target="_blank" rel="noopener">@patomino05</a></div></div>
+      <div><span class="cap" data-i="mail">Correo</span><div class="row"><a href="mailto:franquear3@gmail.com">franquear3@gmail.com</a><button type="button" class="copy" data-copy="franquear3@gmail.com" aria-live="polite">Copiar</button></div></div>
+      <div><span class="cap">Discord</span><div class="row"><button type="button" class="val" data-copy="franquear">franquear</button><button type="button" class="copy" data-copy="franquear" aria-live="polite">Copiar</button></div></div>
     </div>
   </footer>
 </div>
 
 <script>
+/* vy = miles de vistas en YouTube, redondeadas hacia abajo (consultadas el 2026-12-29); solo se ponen de 10 mil en adelante */
 /* a = texto en español; ae = texto en inglés (si falta, se usa a: nombres de artistas, títulos) */
 const P = [
  {n:"23",id:"FjoQgfX0CP4",d:"2026-11-05",t:"La Pvta Fama",a:"Timmynadamas",r:["dir","edit","vfx"],feat:1},
@@ -228,15 +241,15 @@ const P = [
  {n:"10",id:"qVjXAmh6Wqg",d:"2026-04-03",t:"GODST☆R",a:"XkarleX",r:["edit","vfx"]},
  {n:"18",id:"hcJ1Tnll-3M",d:"2025-07-03",t:"Patinando en SZ",a:"Big G",r:["dir","edit","vfx","color"]},
  {n:"14",id:"ikksBaT8Um4",d:"2024-10-25",t:"Pool",a:"Isma, Icee Fran, Martelo",r:["edit","vfx"]},
- {n:"01",id:"fx11USX2IJU",d:"2025-05-07",t:"Tu Fan",a:"RAFIK",r:["edit","vfx","color"]},
- {n:"04",id:"VYNpXzVLcEk",d:"2024-11-29",t:"Josear Pa Verte",a:"YOVNGSAVAG3",r:["dir","edit","vfx","color"]},
+ {n:"01",id:"fx11USX2IJU",vy:223,d:"2025-05-07",t:"Tu Fan",a:"RAFIK",r:["edit","vfx","color"]},
+ {n:"04",id:"VYNpXzVLcEk",vy:30,d:"2024-11-29",t:"Josear Pa Verte",a:"YOVNGSAVAG3",r:["dir","edit","vfx","color"]},
  {n:"13",id:"Vjtgr6UYLb8",d:"2026-08-29",t:"Maldito",a:"XkarleX · EP 78-7",r:["vfx"]},
- {n:"15",id:"tIvrZzd5OSQ",d:"2024-10-13",t:"Sorry x Llamar",a:"Shago",r:["vfx"]},
- {n:"05",id:"LzsLM_tdw_Y",d:"2026-04-07",t:"La City",a:"Maicol La M, Oplus, El H, Piri Blackboy",r:["vfx"]},
+ {n:"15",id:"tIvrZzd5OSQ",vy:15,d:"2024-10-13",t:"Sorry x Llamar",a:"Shago",r:["vfx"]},
+ {n:"05",id:"LzsLM_tdw_Y",vy:57,d:"2026-04-07",t:"La City",a:"Maicol La M, Oplus, El H, Piri Blackboy",r:["vfx"]},
  {n:"12",id:"9XP_nnNs_JM",d:"2026-08-29",t:"Estas Groupies",a:"XkarleX · EP 78-7",r:["vfx"]},
  {n:"07",id:"luffesj58uA",d:"2025-04-13",t:"La BellaKiTa",a:"Payne Mami",r:["dir","edit","vfx","color"]},
  {n:"21",id:"0uP0ZPW5AvM",d:"2026-01-30",t:"Ay Ma",a:"Bryanco",r:["mon"]},
- {n:"03",id:"V3TvaHJelto",d:"2026-01-05",t:"Suerte",a:"Quake55 x Zay",r:["dir"]},
+ {n:"03",id:"V3TvaHJelto",vy:76,d:"2026-01-05",t:"Suerte",a:"Quake55 x Zay",r:["dir"]},
  {n:"11",id:"HDEWUDz30nk",d:"2026-08-29",t:"Delicatés",a:"XkarleX · EP 78-7",r:["vfx"]},
  {n:"22",id:"_P6_Sitk_pc",d:"2025-02-14",t:"G Love",a:"Kidd Anyel",r:["dir","edit","vfx","color"]},
  {n:"19",id:"cf4FZacLbkM",d:"2025-09-11",t:"Obvio Mani",a:"Big G · visualizer",r:["dir","edit","vfx"]},
@@ -254,20 +267,22 @@ const E = [
  {n:"e7",ig:"DerYRsJRwQy",d:"2026-10-19",t:"Estuve pensándote I",a:"Breaking Bad · Beleuve · versión 3D",ae:"Breaking Bad · Beleuve · 3D version",r:["edit","vfx"]}
 ];
 
+/* k:"bts" = detrás de cámaras; en Y lo demás cuenta como largo y todo YS como short (filtros de #youtube). noh = sin preview al pasar el mouse */
 /* YouTube: id = video de YouTube (vacío hasta tener el link); v = video local que se reproduce en la página; sin clip, la tarjeta usa la miniatura de YouTube */
 const Y = [
  {n:"y6",id:"",v:"clips/y6-full.mp4",d:"2026-11-18",t:"Intro Roblox",a:"Intro de 20 s para youtuber de Roblox",ae:"20-second intro for a Roblox YouTuber",r:["edit","motion"],feat:1},
- {n:"yt1",id:"SG5T_J4Se0w",d:"2026-12-24",t:"Skyrim convirtió explorar en seguir una flecha",a:"Canal TAV - Todo RPGs · Skyrim",ae:"TAV - Todo RPGs channel · Skyrim",r:["edit"],yt:1},
- {n:"yp1",id:"GV40211fYzQ",d:"2026-12-10",t:"Come el helado o muere",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit"],yt:1},
- {n:"yp2",id:"XYRsEpIz9jA",d:"2026-12-04",t:"Nunca te detengas en este juego",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit"],yt:1},
- {n:"yp3",id:"oQNxuf9h1U0",d:"2026-11-28",t:"No hagas lo que Rubi dice",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit"],yt:1},
- {n:"y5",id:"XhGuRqErt_c",d:"2026-11-17",t:"Sonic es secuestrado por chicas lobo",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
- {n:"y3",id:"YiMiJBM40EA",d:"2026-11-15",t:"La escuela de anomalías",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
- {n:"y4",id:"yW4CHP4vRZo",d:"2026-11-13",t:"Una chica ángel secuestró a Sonic",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
- {n:"y2",id:"SNtI6nNtsAU",d:"2026-11-11",t:"No toques el agua",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
- {n:"17",id:"jmXEns8YBGI",d:"2026-09-05",t:"BTS Safari",a:"Detrás de cámara · Fariana",ae:"Behind the scenes · Fariana",r:["edit"],yt:1},
- {n:"ybo",id:"dnnydFq004c",d:"2025-09-11",t:"BTS Obvio Mani",a:"Detrás de cámara · Big G",ae:"Behind the scenes · Big G",r:["edit"],yt:1},
- {n:"y1",id:"Zu2lcOo9AsQ",d:"2026-11-09",t:"Me convertí en un perro",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1}
+ {n:"yt1",noh:1,id:"SG5T_J4Se0w",vy:20,d:"2026-12-24",t:"Skyrim convirtió explorar en seguir una flecha",a:"Canal TAV - Todo RPGs · Skyrim",ae:"TAV - Todo RPGs channel · Skyrim",r:["edit"],yt:1},
+ {n:"yp4",noh:1,id:"cnYI0y1Te78",vy:22,d:"2026-12-18",t:"La torre troll de qué prefieres",a:"Canal SoyPeli · Roblox · versión Navidad",ae:"SoyPeli channel · Roblox · Christmas edition",r:["edit"],yt:1},
+ {n:"yp1",noh:1,id:"GV40211fYzQ",vy:44,d:"2026-12-10",t:"Come el helado o muere",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit"],yt:1},
+ {n:"yp2",noh:1,id:"XYRsEpIz9jA",vy:42,d:"2026-12-04",t:"Nunca te detengas en este juego",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit"],yt:1},
+ {n:"yp3",noh:1,id:"oQNxuf9h1U0",vy:318,d:"2026-11-28",t:"No hagas lo que Rubi dice",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit"],yt:1},
+ {n:"y5",id:"XhGuRqErt_c",vy:86,d:"2026-11-17",t:"Sonic es secuestrado por chicas lobo",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
+ {n:"y3",id:"YiMiJBM40EA",vy:22,d:"2026-11-15",t:"La escuela de anomalías",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
+ {n:"y4",id:"yW4CHP4vRZo",vy:41,d:"2026-11-13",t:"Una chica ángel secuestró a Sonic",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
+ {n:"y2",id:"SNtI6nNtsAU",vy:91,d:"2026-11-11",t:"No toques el agua",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
+ {n:"17",id:"jmXEns8YBGI",k:"bts",d:"2026-09-05",t:"BTS Safari",a:"Detrás de cámara · Fariana",ae:"Behind the scenes · Fariana",r:["edit"],yt:1},
+ {n:"ybo",k:"bts",id:"dnnydFq004c",d:"2025-09-11",t:"BTS Obvio Mani",a:"Detrás de cámara · Big G",ae:"Behind the scenes · Big G",r:["edit"],yt:1},
+ {n:"y1",id:"Zu2lcOo9AsQ",vy:23,d:"2026-11-09",t:"Me convertí en un perro",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1}
 ];
 
 /* YouTube Shorts (verticales) */
@@ -304,7 +319,7 @@ const B = [
 /* textos de la interfaz */
 const T = {
  es:{title:"Pato Productions — Edición y dirección",back:"← Volver al inicio",d1c:"Dirección · edición · VFX",d1t:"Videos <em>musicales</em>",d2c:"Edición para creadores",d3c:"Reels · campañas",d3t:"Em<em>presas</em>",d4c:"Fan edits · anime · series",d4t:"Proyectos <em>propios</em>",
-  fall:"Todo",fdir:"Dirección",fedit:"Edición",fmon:"Montaje",sbest:"Selección",snew:"Recientes",work:"Trabajemos <em>juntos</em>",mail:"Correo",
+  fall:"Todo",klong:"Largos",kshort:"Shorts / Clips",copy:"Copiar",copied:"Copiado",fdir:"Dirección",fedit:"Edición",fmon:"Montaje",sbest:"Selección",snew:"Recientes",work:"Trabajemos <em>juntos</em>",mail:"Correo",
   ig:"Ver en Instagram",ytx:"Ver en YouTube",play:"Reproducir",views:v=>v+" mil vistas",igviews:"vistas en Instagram",close:"Cerrar ✕",
   mes:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
   rl:{dir:"Dirección",edit:"Edición",vfx:"VFX",color:"Color",mon:"Montaje",cam:"Segunda cámara",motion:"Motion graphics",ia:"Edición con IA",subs:"Subtítulos ES/EN"},
@@ -314,7 +329,7 @@ const T = {
    propios:["Proyectos <em>propios</em>","Fan edits sobre anime, cine y series, hechos con material de terceros."],
    empresas:["Contenido para <em>marcas</em>","Reels, campañas e institucional: no solo mostrar el producto, sino que el público quiera ser parte de la marca."]}},
  en:{title:"Pato Productions — Video Editor & Director",back:"← Back to start",d1c:"Direction · editing · VFX",d1t:"Music <em>videos</em>",d2c:"Editing for creators",d3c:"Reels · campaigns",d3t:"<em>Brands</em>",d4c:"Fan edits · anime · series",d4t:"Personal <em>projects</em>",
-  fall:"All",fdir:"Direction",fedit:"Editing",fmon:"Assembly",sbest:"Selected",snew:"Recent",work:"Let’s work <em>together</em>",mail:"Email",
+  fall:"All",klong:"Long-form",kshort:"Shorts / Clips",copy:"Copy",copied:"Copied",fdir:"Direction",fedit:"Editing",fmon:"Assembly",sbest:"Selected",snew:"Recent",work:"Let’s work <em>together</em>",mail:"Email",
   ig:"View on Instagram",ytx:"Watch on YouTube",play:"Play",views:v=>v+"K views",igviews:"Instagram views",close:"Close ✕",
   mes:["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],
   rl:{dir:"Direction",edit:"Editing",vfx:"VFX",color:"Color",mon:"Assembly",cam:"Second camera",motion:"Motion graphics",ia:"AI editing",subs:"ES/EN captions"},
@@ -331,8 +346,8 @@ let L=(()=>{const q=new URLSearchParams(location.search).get("lang");if(q==="en"
   return (navigator.language||"es").toLowerCase().startsWith("es")?"es":"en";})();
 
 const fmt=d=>{const [y,m]=d.split("-");return `${T[L].mes[+m-1]} ${y}`;};
-const card=(p,url,where,media)=>`<article data-ext="${p.ext?1:""}" class="piece${p.feat?" feature":""}${p.yt?" yt":""}" data-r="${p.r.join(" ")}" data-d="${p.d}">
-    ${url?`<a class="screen" href="${url}" target="_blank" rel="noopener" aria-label="${p.t}, ${where}">${media}<span class="open">${where} ↗</span></a>`:`<div class="screen">${media}</div>`}
+const card=(p,url,where,media)=>`<article data-ext="${p.ext?1:""}" data-k="${p.k||""}" class="piece${p.feat?" feature":""}${p.yt?" yt":""}" data-r="${p.r.join(" ")}" data-d="${p.d}">
+    ${url?`<a class="screen" href="${url}" target="_blank" rel="noopener" aria-label="${p.t}, ${where}">${media}${p.vy?`<span class="views">${T[L].views(p.vy)}</span>`:""}<span class="open">${where} ↗</span></a>`:`<div class="screen">${media}</div>`}
     <div class="meta">
       <h2>${L==="en"&&p.te?p.te:p.t}</h2><span class="date">${fmt(p.d)}</span>
       <p class="artist">${L==="en"&&p.ae?p.ae:p.a}</p>
@@ -345,8 +360,8 @@ const render=list=>list.filter(p=>!p.noclip||p.id).map(p=>{
   const where=p.ig&&!p.id?t.ig:p.ext?t.ytx:t.play;
   if(p.vis&&p.clip) return card(p,url,where,`<video src="clips/${p.n}.mp4" poster="clips/${p.n}.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="views">${t.views(p.vis)}</span>`);
   if(p.vis) return card(p,url,where,`<div class="stat"><b>${L==="en"?p.vis+"K":p.vis+" mil"}</b><small>${t.igviews}</small></div>`);
-  const thumb=p.id?`<img src="https://i.ytimg.com/vi/${p.id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${p.id}/hqdefault.jpg'" alt="" loading="lazy">`:"";
-  if(p.yt&&p.id) return card(p,url,where,thumb+(p.noclip?"":`<video class="hov" src="clips/${p.n}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>`));
+  const thumb=p.id?`<img src="https://i.ytimg.com/vi/${p.id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${p.id}/hqdefault.jpg'" onload="if(this.naturalWidth===120)this.src='https://i.ytimg.com/vi/${p.id}/hqdefault.jpg'" alt="" loading="lazy">`:"";
+  if(p.yt&&p.id) return card(p,url,where,thumb+(p.noclip||p.noh?"":`<video class="hov" src="clips/${p.n}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>`));
   const media=p.noclip?`<img src="https://i.ytimg.com/vi/${p.id}/hqdefault.jpg" alt="" loading="lazy">`
     :`<video src="clips/${p.n}.mp4" poster="clips/${p.n}.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>`;
   return card(p,url,where,media);}).join("");
@@ -365,12 +380,26 @@ const renderAll=()=>{
     a.addEventListener("mouseleave",()=>{v.pause();});});
   document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));
   document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s==="best"));
+  filterYt(kind);
 };
+
+/* filtros de YouTube: Todo, Largos, Shorts / Clips y BTS */
+let kind="all";
+const filterYt=k=>{
+  kind=k;
+  document.querySelectorAll("button[data-k]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k));
+  [["grid-yt","long"],["grid-ys","short"]].forEach(([id,def])=>{
+    const g=document.getElementById(id);let n=0;
+    [...g.children].forEach(el=>{const on=k==="all"||(el.dataset.k||def)===k;el.hidden=!on;if(on)n++;});
+    g.hidden=!n;
+  });
+};
+document.querySelectorAll("button[data-k]").forEach(b=>b.addEventListener("click",()=>filterYt(b.dataset.k)));
 
 document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));
   const f=b.dataset.f;
-  document.querySelectorAll(".piece").forEach(el=>{el.hidden=f!=="all"&&!el.dataset.r.split(" ").includes(f);});
+  document.querySelectorAll("#grid .piece").forEach(el=>{el.hidden=f!=="all"&&!el.dataset.r.split(" ").includes(f);});
 }));
 document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));
@@ -397,6 +426,7 @@ const setLang=l=>{
   document.querySelectorAll("[data-i]").forEach(el=>{el.innerHTML=T[l][el.dataset.i];});
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
   lb.querySelector(".lb-close").textContent=T[l].close;
+  document.querySelectorAll(".copy").forEach(c=>{c.textContent=T[l].copy;});
   try{localStorage.setItem("lang",l);}catch(e){}
   const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u);
   renderAll();heads();
@@ -420,6 +450,18 @@ document.addEventListener("click",e=>{
     :`<video src="${a.getAttribute("href")}" controls autoplay playsinline></video>`;
   lb.hidden=false;
 });
+
+/* copiar correo y Discord */
+const copyText=async v=>{
+  try{await navigator.clipboard.writeText(v);return true;}catch(e){}
+  const i=document.createElement("textarea");i.value=v;i.style.cssText="position:fixed;opacity:0";document.body.appendChild(i);i.select();
+  let ok=false;try{ok=document.execCommand("copy");}catch(e){}i.remove();return ok;
+};
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{
+  if(!await copyText(b.dataset.copy))return;
+  const c=b.parentElement.querySelector(".copy");c.classList.add("ok");c.textContent=T[L].copied;
+  clearTimeout(c._t);c._t=setTimeout(()=>{c.classList.remove("ok");c.textContent=T[L].copy;},1800);
+}));
 
 addEventListener("hashchange",route);
 setLang(L);route();
