@@ -83,6 +83,8 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,32px);lin
 .feature h2{font-size:clamp(34px,4.4vw,56px)}
 .date{font:400 10.5px var(--sans);color:var(--ash);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;font-variant-numeric:tabular-nums}
 .artist{grid-column:1/-1;margin:0;color:var(--ash);font:300 14px/1.5 var(--sans)}
+.credit{grid-column:1/-1;margin:10px 0 0;color:var(--ash);font:300 13px/1.6 var(--sans)}
+.credit a{color:inherit;text-underline-offset:3px}
 .roles{grid-column:1/-1;margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 0}
 .roles li{font:400 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--paper)}
 .roles li+li::before{content:"·";color:var(--brass);margin:0 10px}
@@ -316,7 +318,7 @@ const E = [
 const Y = [
  {n:"y6",k:"intro",id:"",v:"clips/y6-full.mp4",d:"2026-11-18",t:"Intro Roblox",a:"Intro de 20 s para youtuber de Roblox",ae:"20-second intro for a Roblox YouTuber",r:["edit","motion"]},
  {n:"yp3",noh:1,id:"oQNxuf9h1U0",vy:318,d:"2026-11-28",t:"No hagas lo que Rubi dice",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit","motion"],yt:1},
- {n:"yt1",noh:1,id:"SG5T_J4Se0w",vy:20,d:"2026-12-24",t:"Skyrim convirtió explorar en seguir una flecha",a:"Canal TAV - Todo RPGs · Skyrim",ae:"TAV - Todo RPGs channel · Skyrim",r:["edit","motion"],yt:1},
+ {n:"yt1",id:"SG5T_J4Se0w",vy:20,d:"2026-12-24",t:"Skyrim convirtió explorar en seguir una flecha",a:"Canal TAV - Todo RPGs · Skyrim",ae:"TAV - Todo RPGs channel · Skyrim",r:["edit","motion"],yt:1},
  {n:"y2",id:"SNtI6nNtsAU",vy:91,d:"2026-11-11",t:"No toques el agua",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
  {n:"y5",id:"XhGuRqErt_c",vy:86,d:"2026-11-17",t:"Sonic es secuestrado por chicas lobo",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
  {n:"yp1",noh:1,id:"GV40211fYzQ",vy:44,d:"2026-12-10",t:"Come el helado o muere",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit","motion"],yt:1},
@@ -350,10 +352,13 @@ const B = [
  {n:"b-zo9",id:"nEU7TedqmoY",d:"2025-11-06",t:"Rejuvenecimiento facial",te:"Facial rejuvenation",a:"Zoul · cirugía plástica",ae:"Zoul · plastic surgery",r:["edit","motion"]}
 ];
 
-/* demoreel de cada sección: clips/<n>.mp4 = bucle de la portada, <n>-full.mp4 = el que se abre; s = segundos */
+/* demoreel de cada sección: clips/<n>.mp4 = bucle de la portada, <n>-full.mp4 = el que se abre; s = segundos;
+   ver = subirlo al reemplazar los archivos, para que nadie vea el viejo en caché; mus = crédito de la música */
 const REELS = {
  musica:{n:"dmu",s:25,r:["dir","edit","vfx","color"]},
- youtube:{n:"dyt",s:17,r:["edit","motion"]},
+ youtube:{n:"dyt",ver:2,s:44,r:["edit","motion"],
+  /* crédito obligatorio por la licencia de la música: no quitar mientras el demoreel la use */
+  mus:'"Quirky Dog" Kevin MacLeod (<a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>'},
  empresas:{n:"dem",s:16,r:["edit","motion","color"]},
  propios:{n:"dpr",s:17,r:["edit","vfx"]}
 };
@@ -361,7 +366,7 @@ const REELS = {
 /* textos de la interfaz */
 const T = {
  es:{tools:"Premiere Pro · After Effects · Blender · TouchDesigner · DaVinci Resolve (color) · Hasta 6K",title:"Pato Productions — Edición y dirección",back:"← Volver al inicio",d1c:"Dirección · edición · VFX",d1t:"Videos <em>musicales</em>",d2c:"Edición para creadores",d3c:"Reels · campañas",d3t:"Em<em>presas</em>",d4c:"Fan edits · anime · series",d4t:"Proyectos <em>propios</em>",
-  fall:"Todo",klong:"Largos",kcamp:"Campañas y eventos",kinst:"Institucional",prev:"Anterior",reel:"Demoreel",reelsub:"Lo mejor de esta sección en",next:"Siguiente",kshort:"Shorts / Clips",copy:"Copiar",copied:"Copiado",fdir:"Dirección",fedit:"Edición",fmon:"Montaje",sbest:"Selección",snew:"Recientes",work:"Trabajemos <em>juntos</em>",mail:"Correo",
+  fall:"Todo",klong:"Largos",kcamp:"Campañas y eventos",kinst:"Institucional",prev:"Anterior",reel:"Demoreel",mus:"Música",reelsub:"Lo mejor de esta sección en",next:"Siguiente",kshort:"Shorts / Clips",copy:"Copiar",copied:"Copiado",fdir:"Dirección",fedit:"Edición",fmon:"Montaje",sbest:"Selección",snew:"Recientes",work:"Trabajemos <em>juntos</em>",mail:"Correo",
   ig:"Ver en Instagram",ytx:"Ver en YouTube",play:"Reproducir",views:v=>v+" mil vistas",close:"Cerrar ✕",
   mes:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
   rl:{dir:"Dirección",edit:"Edición",vfx:"VFX",color:"Color",mon:"Montaje",cam:"Segunda cámara",motion:"Motion graphics",ia:"Edición con IA",subs:"Subtítulos ES/EN"},
@@ -371,7 +376,7 @@ const T = {
    propios:["Proyectos <em>propios</em>","Fan edits sobre anime, cine y series, hechos con material de terceros."],
    empresas:["Contenido para <em>marcas</em>","Reels, campañas e institucional: no solo mostrar el producto, sino que el público quiera ser parte de la marca."]}},
  en:{tools:"Premiere Pro · After Effects · Blender · TouchDesigner · DaVinci Resolve (color) · Up to 6K",title:"Pato Productions — Video Editor & Director",back:"← Back to home",d1c:"Direction · editing · VFX",d1t:"Music <em>videos</em>",d2c:"Editing for creators",d3c:"Reels · campaigns",d3t:"<em>Brands</em>",d4c:"Fan edits · anime · series",d4t:"Personal <em>projects</em>",
-  fall:"All",klong:"Long-form",kcamp:"Campaigns & events",kinst:"Corporate",prev:"Previous",reel:"Demo reel",reelsub:"The best of this section in",next:"Next",kshort:"Shorts / Clips",copy:"Copy",copied:"Copied",fdir:"Direction",fedit:"Editing",fmon:"Cut / Montage",sbest:"Selected",snew:"Recent",work:"Let’s work <em>together</em>",mail:"Email",
+  fall:"All",klong:"Long-form",kcamp:"Campaigns & events",kinst:"Corporate",prev:"Previous",reel:"Demo reel",mus:"Music",reelsub:"The best of this section in",next:"Next",kshort:"Shorts / Clips",copy:"Copy",copied:"Copied",fdir:"Direction",fedit:"Editing",fmon:"Cut / Montage",sbest:"Selected",snew:"Recent",work:"Let’s work <em>together</em>",mail:"Email",
   ig:"View on Instagram",ytx:"Watch on YouTube",play:"Play",views:v=>v+"K views",close:"Close ✕",
   mes:["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],
   rl:{dir:"Direction",edit:"Editing",vfx:"VFX",color:"Color",mon:"Cut / Montage",cam:"Second camera",motion:"Motion graphics",ia:"AI editing",subs:"ES/EN captions"},
@@ -407,14 +412,15 @@ const render=(list,kind)=>list.map(p=>{
     :`<video src="clips/${p.n}.mp4" poster="clips/${p.n}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>`;
   return card(p,url,where,media,kind);}).join("");
 
-const reelCard=x=>`<article class="piece feature">
-    <a class="screen" href="clips/${x.n}-full.mp4" aria-label="${T[L].reel}, ${T[L].play}"><video src="clips/${x.n}.mp4" poster="clips/${x.n}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="open">▶\uFE0E ${T[L].play}</span></a>
+const reelCard=x=>{const q=x.ver?"?v="+x.ver:"";return `<article class="piece feature">
+    <a class="screen" href="clips/${x.n}-full.mp4${q}" aria-label="${T[L].reel}, ${T[L].play}"><video src="clips/${x.n}.mp4${q}" poster="clips/${x.n}.jpg${q}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="open">▶\uFE0E ${T[L].play}</span></a>
     <div class="meta">
       <h2>${T[L].reel}</h2>
       <p class="artist">${T[L].reelsub} ${x.s} s</p>
       <ul class="roles">${x.r.map(k=>`<li class="${k}">${T[L].rl[k]}</li>`).join("")}</ul>
+      ${x.mus?`<p class="credit">${T[L].mus}: ${x.mus}</p>`:""}
     </div>
-  </article>`;
+  </article>`;};
 
 /* solo se descargan y reproducen los loops visibles, para que la página no pese; con "reducir movimiento" quedan las portadas */
 const still=matchMedia("(prefers-reduced-motion:reduce)");
@@ -491,7 +497,7 @@ const lb=document.createElement("div");lb.className="lb";lb.hidden=true;lb.setAt
 lb.innerHTML='<div class="lb-top"><div class="lb-info"><div class="lb-t" id="lb-t"></div><div class="lb-r"></div></div><button class="lb-close" type="button"></button></div><div class="lb-mid"><div class="lb-box"></div></div><div class="lb-nav"><button class="lb-prev" type="button"></button><span class="lb-n"></span><button class="lb-next" type="button"></button></div>';
 document.body.appendChild(lb);
 let queue=[],at=0,opener=null;
-const plays=a=>!a.closest("article").dataset.ext&&/watch\?v=|\.mp4$/.test(a.getAttribute("href"));
+const plays=a=>!a.closest("article").dataset.ext&&/watch\?v=|\.mp4(\?|$)/.test(a.getAttribute("href"));
 const show=i=>{
   at=(i+queue.length)%queue.length;
   const a=queue[at],art=a.closest("article"),title=art.querySelector("h2").textContent,m=a.href.match(/watch\?v=([\w-]+)/),box=lb.querySelector(".lb-box");
