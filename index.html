@@ -159,7 +159,7 @@ a.screen:hover .stat b{color:var(--brass)}
     </div>
     <h1 id="h1">Edición <em>&amp;</em> dirección</h1>
     <p class="disc" id="disc">Escoge qué quieres ver.</p>
-    <p class="tools">Premiere Pro · After Effects · TouchDesigner</p>
+    <p class="tools" data-i="tools">Premiere Pro · After Effects · Blender · TouchDesigner · DaVinci Resolve (color) · Hasta 6K</p>
     <a class="back cap" href="#" hidden data-i="back">← Volver al inicio</a>
   </header>
 
@@ -271,17 +271,17 @@ const E = [
 /* YouTube: id = video de YouTube (vacío hasta tener el link); v = video local que se reproduce en la página; sin clip, la tarjeta usa la miniatura de YouTube */
 const Y = [
  {n:"y6",id:"",v:"clips/y6-full.mp4",d:"2026-11-18",t:"Intro Roblox",a:"Intro de 20 s para youtuber de Roblox",ae:"20-second intro for a Roblox YouTuber",r:["edit","motion"],feat:1},
- {n:"yt1",noh:1,id:"SG5T_J4Se0w",vy:20,d:"2026-12-24",t:"Skyrim convirtió explorar en seguir una flecha",a:"Canal TAV - Todo RPGs · Skyrim",ae:"TAV - Todo RPGs channel · Skyrim",r:["edit"],yt:1},
- {n:"yp4",noh:1,id:"cnYI0y1Te78",vy:22,d:"2026-12-18",t:"La torre troll de qué prefieres",a:"Canal SoyPeli · Roblox · versión Navidad",ae:"SoyPeli channel · Roblox · Christmas edition",r:["edit"],yt:1},
- {n:"yp1",noh:1,id:"GV40211fYzQ",vy:44,d:"2026-12-10",t:"Come el helado o muere",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit"],yt:1},
- {n:"yp2",noh:1,id:"XYRsEpIz9jA",vy:42,d:"2026-12-04",t:"Nunca te detengas en este juego",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit"],yt:1},
- {n:"yp3",noh:1,id:"oQNxuf9h1U0",vy:318,d:"2026-11-28",t:"No hagas lo que Rubi dice",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit"],yt:1},
+ {n:"yt1",noh:1,id:"SG5T_J4Se0w",vy:20,d:"2026-12-24",t:"Skyrim convirtió explorar en seguir una flecha",a:"Canal TAV - Todo RPGs · Skyrim",ae:"TAV - Todo RPGs channel · Skyrim",r:["edit","motion"],yt:1},
+ {n:"yp4",noh:1,id:"cnYI0y1Te78",vy:22,d:"2026-12-18",t:"La torre troll de qué prefieres",a:"Canal SoyPeli · Roblox · versión Navidad",ae:"SoyPeli channel · Roblox · Christmas edition",r:["edit","motion"],yt:1},
+ {n:"yp1",noh:1,id:"GV40211fYzQ",vy:44,d:"2026-12-10",t:"Come el helado o muere",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit","motion"],yt:1},
+ {n:"yp2",noh:1,id:"XYRsEpIz9jA",vy:42,d:"2026-12-04",t:"Nunca te detengas en este juego",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit","motion"],yt:1},
+ {n:"yp3",noh:1,id:"oQNxuf9h1U0",vy:318,d:"2026-11-28",t:"No hagas lo que Rubi dice",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit","motion"],yt:1},
  {n:"y5",id:"XhGuRqErt_c",vy:86,d:"2026-11-17",t:"Sonic es secuestrado por chicas lobo",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
  {n:"y3",id:"YiMiJBM40EA",vy:22,d:"2026-11-15",t:"La escuela de anomalías",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
  {n:"y4",id:"yW4CHP4vRZo",vy:41,d:"2026-11-13",t:"Una chica ángel secuestró a Sonic",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
  {n:"y2",id:"SNtI6nNtsAU",vy:91,d:"2026-11-11",t:"No toques el agua",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
  {n:"17",id:"jmXEns8YBGI",k:"bts",d:"2026-09-05",t:"BTS Safari",a:"Detrás de cámara · Fariana",ae:"Behind the scenes · Fariana",r:["edit"],yt:1},
- {n:"ybo",k:"bts",id:"dnnydFq004c",d:"2025-09-11",t:"BTS Obvio Mani",a:"Detrás de cámara · Big G",ae:"Behind the scenes · Big G",r:["edit"],yt:1},
+ {n:"ybo",k:"bts",id:"dnnydFq004c",d:"2026-02-01",t:"BTS Obvio Q Si",a:"Detrás de cámara · Jotanirk",ae:"Behind the scenes · Jotanirk",r:["edit"],yt:1},
  {n:"y1",id:"Zu2lcOo9AsQ",vy:23,d:"2026-11-09",t:"Me convertí en un perro",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1}
 ];
 
@@ -318,7 +318,7 @@ const B = [
 
 /* textos de la interfaz */
 const T = {
- es:{title:"Pato Productions — Edición y dirección",back:"← Volver al inicio",d1c:"Dirección · edición · VFX",d1t:"Videos <em>musicales</em>",d2c:"Edición para creadores",d3c:"Reels · campañas",d3t:"Em<em>presas</em>",d4c:"Fan edits · anime · series",d4t:"Proyectos <em>propios</em>",
+ es:{tools:"Premiere Pro · After Effects · Blender · TouchDesigner · DaVinci Resolve (color) · Hasta 6K",title:"Pato Productions — Edición y dirección",back:"← Volver al inicio",d1c:"Dirección · edición · VFX",d1t:"Videos <em>musicales</em>",d2c:"Edición para creadores",d3c:"Reels · campañas",d3t:"Em<em>presas</em>",d4c:"Fan edits · anime · series",d4t:"Proyectos <em>propios</em>",
   fall:"Todo",klong:"Largos",kshort:"Shorts / Clips",copy:"Copiar",copied:"Copiado",fdir:"Dirección",fedit:"Edición",fmon:"Montaje",sbest:"Selección",snew:"Recientes",work:"Trabajemos <em>juntos</em>",mail:"Correo",
   ig:"Ver en Instagram",ytx:"Ver en YouTube",play:"Reproducir",views:v=>v+" mil vistas",igviews:"vistas en Instagram",close:"Cerrar ✕",
   mes:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
@@ -328,7 +328,7 @@ const T = {
    youtube:["Edición para <em>YouTube</em>","Edición, motion graphics, shorts, vlogs y detrás de cámaras para creadores de contenido."],
    propios:["Proyectos <em>propios</em>","Fan edits sobre anime, cine y series, hechos con material de terceros."],
    empresas:["Contenido para <em>marcas</em>","Reels, campañas e institucional: no solo mostrar el producto, sino que el público quiera ser parte de la marca."]}},
- en:{title:"Pato Productions — Video Editor & Director",back:"← Back to start",d1c:"Direction · editing · VFX",d1t:"Music <em>videos</em>",d2c:"Editing for creators",d3c:"Reels · campaigns",d3t:"<em>Brands</em>",d4c:"Fan edits · anime · series",d4t:"Personal <em>projects</em>",
+ en:{tools:"Premiere Pro · After Effects · Blender · TouchDesigner · DaVinci Resolve (color) · Up to 6K",title:"Pato Productions — Video Editor & Director",back:"← Back to start",d1c:"Direction · editing · VFX",d1t:"Music <em>videos</em>",d2c:"Editing for creators",d3c:"Reels · campaigns",d3t:"<em>Brands</em>",d4c:"Fan edits · anime · series",d4t:"Personal <em>projects</em>",
   fall:"All",klong:"Long-form",kshort:"Shorts / Clips",copy:"Copy",copied:"Copied",fdir:"Direction",fedit:"Editing",fmon:"Assembly",sbest:"Selected",snew:"Recent",work:"Let’s work <em>together</em>",mail:"Email",
   ig:"View on Instagram",ytx:"Watch on YouTube",play:"Play",views:v=>v+"K views",igviews:"Instagram views",close:"Close ✕",
   mes:["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],
