@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Portafolio de Daniel “Pato” Palomino: edición, dirección, VFX y color para videos musicales, marcas y creadores. Video editor portfolio — music videos, brand reels, YouTube.">
 <link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pato Productions">
+<meta property="og:url" content="https://patoproductions.pages.dev/">
+<meta property="og:title" content="Pato Productions — Edición y dirección">
+<meta property="og:description" content="Videos musicales, YouTube y contenido para marcas: edición, motion graphics, VFX y color. Medellín.">
+<meta property="og:image" content="https://patoproductions.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pato Productions, edición y dirección">
+<meta name="twitter:card" content="summary_large_image">
 <title>Pato Productions — Edición y dirección</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Hanken+Grotesk:wght@300;400;500&display=swap">
@@ -64,7 +75,7 @@ h1 em{font-style:italic;font-weight:400}
 .screen video,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s}
 .screen video{filter:saturate(.92)}
 a.screen:hover video{transform:scale(1.025);filter:saturate(1.05)}
-.screen .open{position:absolute;right:14px;bottom:12px;font:400 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--paper);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.screen .open{position:absolute;right:14px;bottom:12px;font:400 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--paper);background:rgba(12,11,10,.85);padding:7px 10px;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
 a.screen:hover .open,a.screen:focus-visible .open{opacity:1;transform:none}
 .meta{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:baseline}
 h2 em{font-style:italic}
@@ -93,13 +104,15 @@ footer h4{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,64px
 .contact{display:flex;flex-wrap:wrap;gap:16px 40px}
 .contact div{display:flex;flex-direction:column;gap:4px}
 .contact .row{display:flex;flex-direction:row;align-items:center;gap:14px}
-.contact a,.contact .val{font:400 17px var(--sans);color:var(--paper);background:none;border:0;border-bottom:1px solid var(--rule);padding:6px 0;cursor:pointer;transition:color .2s,border-color .2s}
-.contact a:hover,.contact .val:hover{color:var(--brass);border-bottom-color:var(--brass)}
+.contact .val{font:400 17px var(--sans);color:var(--paper);user-select:all}
+.contact a{font:400 17px var(--sans);color:var(--paper);background:none;border:0;border-bottom:1px solid var(--rule);padding:6px 0;cursor:pointer;transition:color .2s,border-color .2s}
+.contact a:hover{color:var(--brass);border-bottom-color:var(--brass)}
 .contact .copy{font:400 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ash);background:none;border:1px solid var(--rule);padding:8px 10px;cursor:pointer;transition:color .2s,border-color .2s}
 .contact .copy:hover,.contact .copy.ok{color:var(--brass);border-color:var(--brass)}
 .contact span.cap{font:400 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brass);user-select:none}
 
-@media (max-width:640px){.mast,footer{grid-template-columns:1fr}@media (prefers-reduced-motion:reduce){.screen video{display:none}.screen video,.screen img,.open{transition:none}}}
+@media (max-width:640px){.mast,footer{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}.door:hover video,a.screen:hover video{transform:none}}
 
 /* tarjetas YouTube: miniatura fija, el loop aparece al pasar el mouse */
 .screen video.hov{opacity:0;transition:opacity .35s}
@@ -107,12 +120,12 @@ a.screen:hover video.hov,a.screen:focus-visible video.hov{opacity:1}
 .piece.yt:not(.feature) h2{font-size:clamp(22px,2vw,26px)}
 
 /* antesala */
-.hall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.hall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
 .door{position:relative;display:block;aspect-ratio:4/5;min-width:0;width:100%;overflow:hidden;background:var(--ink-2)}
 .door video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) brightness(.9);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s}
 .door:hover video,.door:focus-visible video{transform:scale(1.03);filter:saturate(1) brightness(.92)}
 .door::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,11,10,.96),rgba(12,11,10,.82) 24%,rgba(12,11,10,.45) 48%,rgba(12,11,10,0) 72%)}
-.door-txt{z-index:1;position:absolute;left:28px;right:28px;bottom:28px;display:flex;flex-direction:column;gap:10px}
+.door-txt{z-index:1;position:absolute;left:24px;right:24px;bottom:26px;display:flex;flex-direction:column;gap:10px}
 .door-txt .cap{color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .door{container-type:inline-size}
 .door-t{font-family:var(--serif);font-weight:400;font-size:clamp(26px,10cqi,52px);line-height:1;white-space:nowrap;letter-spacing:-.015em;color:var(--paper)}
@@ -120,8 +133,6 @@ a.screen:hover video.hov,a.screen:focus-visible video.hov{opacity:1}
 .back{color:var(--brass)!important;align-self:flex-start}
 .back:hover{color:var(--paper)!important}
 [data-view="youtube"].sec,[data-view="empresas"].sec,[data-view="propios"].sec{border-top:0;padding-top:0}
-.hall{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
-.door-txt{left:24px;right:24px;bottom:26px}
 @media (max-width:640px){.door{aspect-ratio:4/3}.hall{gap:16px}}
 /* empresas: reels verticales */
 .grid.vert{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:48px 24px}
@@ -132,20 +143,41 @@ a.screen:hover video.hov,a.screen:focus-visible video.hov{opacity:1}
 .vert .meta{grid-template-columns:minmax(0,1fr)}
 .vert .date{order:-1}
 .artist,h2{overflow-wrap:anywhere}
-.stat{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:22px;background:linear-gradient(160deg,#1d1a16,#0f0d0b)}
-.stat b{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4vw,56px);line-height:.9;color:var(--paper)}
-.stat small{font:400 10.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
-a.screen:hover .stat b{color:var(--brass)}
-.views{position:absolute;left:12px;top:12px;font:400 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--paper);background:rgba(12,11,10,.6);padding:5px 8px}
+.date b{display:block;margin-top:4px;font-weight:400;color:var(--brass);text-align:right}
+.vert .date b{text-align:left}
+#grid-b{margin-top:0}
+/* botones de texto: subrayado pegado al texto aunque el área táctil sea alta */
+.tabs button,.lang button{border:0;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:7px}
+.tabs button[aria-pressed="true"],.lang button[aria-pressed="true"]{text-decoration-color:var(--brass)}
+@media (max-width:640px),(pointer:coarse){
+  .tabs button,.lang button,.back,.contact a,.contact .copy{min-height:44px;display:inline-flex;align-items:center}
+  .lang button{min-width:44px;justify-content:center}.lang{gap:0}
+  .back[hidden]{display:none}
+}
+@media (max-width:640px){
+  .bar{flex-direction:column;gap:4px}
+  .tabs{flex-wrap:nowrap;gap:0 24px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding-right:32px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none}
+  .grid.vert{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}
+}
 </style>
 
 <style>
-.lb{position:fixed;inset:0;z-index:50;background:rgba(8,7,6,.92);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.lb-box{width:min(1200px,100%);aspect-ratio:16/9;background:#000}
-.lb-box.v{width:auto;height:min(86vh,100%);aspect-ratio:9/16;max-width:100%}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,7,6,.985);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.lb-top,.lb-nav{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.lb-nav{justify-content:center;gap:28px}
+.lb-info{min-width:0}
+.lb-t{font-family:var(--serif);font-size:clamp(20px,2.4vw,30px);line-height:1.1;color:var(--paper)}
+.lb-r{font:400 10.5px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-top:4px}
+.lb-mid{min-height:0;display:grid;place-items:center;container-type:size}
+.lb-box{width:min(100cqw,calc(100cqh*16/9),1200px);aspect-ratio:16/9;background:#000}
+.lb-box.v{width:min(100cqw,calc(100cqh*9/16));aspect-ratio:9/16}
 .lb-box video{width:100%;height:100%;display:block;background:#000}
 .lb-box iframe{width:100%;height:100%;border:0;display:block}
-.lb-close{position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));background:none;border:0;color:var(--paper);font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;padding:8px}
+.lb button{flex:none;min-height:44px;min-width:44px;background:none;border:0;color:var(--paper);font:400 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;padding:8px}
+.lb button:hover{color:var(--brass)}
+.lb-n{font:400 11px var(--sans);letter-spacing:.12em;color:var(--ash);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -165,19 +197,19 @@ a.screen:hover .stat b{color:var(--brass)}
 
   <nav class="hall" data-view="hall">
     <a class="door" href="#musica">
-      <video src="clips/door-mus.mp4" poster="clips/door-mus.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+      <video src="clips/door-mus.mp4" poster="clips/door-mus.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
       <span class="door-txt"><span class="cap" data-i="d1c">Dirección · edición · VFX</span><span class="door-t" data-i="d1t">Videos <em>musicales</em></span></span>
     </a>
     <a class="door" href="#youtube">
-      <video src="clips/door-yt.mp4" poster="clips/door-yt.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+      <video src="clips/door-yt.mp4" poster="clips/door-yt.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
       <span class="door-txt"><span class="cap" data-i="d2c">Edición para creadores</span><span class="door-t">You<em>Tube</em></span></span>
     </a>
     <a class="door" href="#empresas">
-      <video src="clips/door-emp.mp4" poster="clips/door-emp.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+      <video src="clips/door-emp.mp4" poster="clips/door-emp.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
       <span class="door-txt"><span class="cap" data-i="d3c">Reels · campañas</span><span class="door-t" data-i="d3t">Em<em>presas</em></span></span>
     </a>
     <a class="door" href="#propios">
-      <video src="clips/door-prop.mp4" poster="clips/door-prop.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+      <video src="clips/door-prop.mp4" poster="clips/door-prop.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
       <span class="door-txt"><span class="cap" data-i="d4c">Fan edits · anime · series</span><span class="door-t" data-i="d4t">Proyectos <em>propios</em></span></span>
     </a>
   </nav>
@@ -199,23 +231,35 @@ a.screen:hover .stat b{color:var(--brass)}
 
   <main class="grid" id="grid" data-view="musica"></main>
 
-  <section class="sec" id="youtube" data-view="youtube">
+  <section class="sec" data-view="youtube">
+    <div class="bar">
     <div class="tabs" role="group">
-      <button type="button" data-k="all" aria-pressed="true" data-i="fall">Todo</button>
-      <button type="button" data-k="long" aria-pressed="false" data-i="klong">Largos</button>
-      <button type="button" data-k="short" aria-pressed="false" data-i="kshort">Shorts / Clips</button>
-      <button type="button" data-k="bts" aria-pressed="false">BTS</button>
+      <button type="button" data-f="all" aria-pressed="true" data-i="fall">Todo</button>
+      <button type="button" data-f="long" aria-pressed="false" data-i="klong">Largos</button>
+      <button type="button" data-f="short" aria-pressed="false" data-i="kshort">Shorts / Clips</button>
+      <button type="button" data-f="bts" aria-pressed="false">BTS</button>
+    </div>
+    <div class="tabs" role="group">
+      <button type="button" data-s="best" aria-pressed="true" data-i="sbest">Selección</button>
+      <button type="button" data-s="new" aria-pressed="false" data-i="snew">Recientes</button>
+    </div>
     </div>
     <div class="grid" id="grid-yt"></div>
     <div class="grid vert" id="grid-ys"></div>
   </section>
 
-  <section class="sec" id="empresas" data-view="empresas">
+  <section class="sec" data-view="empresas">
+    <div class="tabs" role="group">
+      <button type="button" data-f="all" aria-pressed="true" data-i="fall">Todo</button>
+      <button type="button" data-f="reel" aria-pressed="false">Reels</button>
+      <button type="button" data-f="camp" aria-pressed="false" data-i="kcamp">Campañas y eventos</button>
+      <button type="button" data-f="inst" aria-pressed="false" data-i="kinst">Institucional</button>
+    </div>
     <div class="grid" id="grid-bh"></div>
     <div class="grid vert" id="grid-b"></div>
   </section>
 
-  <section class="sec" id="propios" data-view="propios">
+  <section class="sec" data-view="propios">
     <div class="grid" id="grid-edits"></div>
   </section>
 
@@ -224,7 +268,7 @@ a.screen:hover .stat b{color:var(--brass)}
     <div class="contact">
       <div><span class="cap">Instagram</span><div class="row"><a href="https://www.instagram.com/patomino05/" target="_blank" rel="noopener">@patomino05</a></div></div>
       <div><span class="cap" data-i="mail">Correo</span><div class="row"><a href="mailto:franquear3@gmail.com">franquear3@gmail.com</a><button type="button" class="copy" data-copy="franquear3@gmail.com" aria-live="polite">Copiar</button></div></div>
-      <div><span class="cap">Discord</span><div class="row"><button type="button" class="val" data-copy="franquear">franquear</button><button type="button" class="copy" data-copy="franquear" aria-live="polite">Copiar</button></div></div>
+      <div><span class="cap">Discord</span><div class="row"><span class="val">franquear</span><button type="button" class="copy" data-copy="franquear" aria-live="polite">Copiar</button></div></div>
     </div>
   </footer>
 </div>
@@ -267,22 +311,23 @@ const E = [
  {n:"e7",ig:"DerYRsJRwQy",d:"2026-10-19",t:"Estuve pensándote I",a:"Breaking Bad · Beleuve · versión 3D",ae:"Breaking Bad · Beleuve · 3D version",r:["edit","vfx"]}
 ];
 
-/* k:"bts" = detrás de cámaras; en Y lo demás cuenta como largo y todo YS como short (filtros de #youtube). noh = sin preview al pasar el mouse */
+/* k = grupo del filtro: "bts", "intro" (solo sale en Todo), "camp", "inst". Sin k: Y = largo, YS = short, B = reel.
+   El orden de la lista es el de "Selección". noh = sin preview al pasar el mouse */
 /* YouTube: id = video de YouTube (vacío hasta tener el link); v = video local que se reproduce en la página; sin clip, la tarjeta usa la miniatura de YouTube */
 const Y = [
- {n:"y6",id:"",v:"clips/y6-full.mp4",d:"2026-11-18",t:"Intro Roblox",a:"Intro de 20 s para youtuber de Roblox",ae:"20-second intro for a Roblox YouTuber",r:["edit","motion"],feat:1},
+ {n:"y6",k:"intro",id:"",v:"clips/y6-full.mp4",d:"2026-11-18",t:"Intro Roblox",a:"Intro de 20 s para youtuber de Roblox",ae:"20-second intro for a Roblox YouTuber",r:["edit","motion"],feat:1},
+ {n:"yp3",noh:1,id:"oQNxuf9h1U0",vy:318,d:"2026-11-28",t:"No hagas lo que Rubi dice",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit","motion"],yt:1},
  {n:"yt1",noh:1,id:"SG5T_J4Se0w",vy:20,d:"2026-12-24",t:"Skyrim convirtió explorar en seguir una flecha",a:"Canal TAV - Todo RPGs · Skyrim",ae:"TAV - Todo RPGs channel · Skyrim",r:["edit","motion"],yt:1},
- {n:"yp4",noh:1,id:"cnYI0y1Te78",vy:22,d:"2026-12-18",t:"La torre troll de qué prefieres",a:"Canal SoyPeli · Roblox · versión Navidad",ae:"SoyPeli channel · Roblox · Christmas edition",r:["edit","motion"],yt:1},
+ {n:"y2",id:"SNtI6nNtsAU",vy:91,d:"2026-11-11",t:"No toques el agua",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
+ {n:"y5",id:"XhGuRqErt_c",vy:86,d:"2026-11-17",t:"Sonic es secuestrado por chicas lobo",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
  {n:"yp1",noh:1,id:"GV40211fYzQ",vy:44,d:"2026-12-10",t:"Come el helado o muere",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit","motion"],yt:1},
  {n:"yp2",noh:1,id:"XYRsEpIz9jA",vy:42,d:"2026-12-04",t:"Nunca te detengas en este juego",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit","motion"],yt:1},
- {n:"yp3",noh:1,id:"oQNxuf9h1U0",vy:318,d:"2026-11-28",t:"No hagas lo que Rubi dice",a:"Canal SoyPeli · Roblox",ae:"SoyPeli channel · Roblox",r:["edit","motion"],yt:1},
- {n:"y5",id:"XhGuRqErt_c",vy:86,d:"2026-11-17",t:"Sonic es secuestrado por chicas lobo",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
- {n:"y3",id:"YiMiJBM40EA",vy:22,d:"2026-11-15",t:"La escuela de anomalías",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
  {n:"y4",id:"yW4CHP4vRZo",vy:41,d:"2026-11-13",t:"Una chica ángel secuestró a Sonic",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
- {n:"y2",id:"SNtI6nNtsAU",vy:91,d:"2026-11-11",t:"No toques el agua",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
  {n:"17",id:"jmXEns8YBGI",k:"bts",d:"2026-09-05",t:"BTS Safari",a:"Detrás de cámara · Fariana",ae:"Behind the scenes · Fariana",r:["edit"],yt:1},
- {n:"ybo",k:"bts",id:"dnnydFq004c",d:"2026-02-01",t:"BTS Obvio Q Si",a:"Detrás de cámara · Jotanirk",ae:"Behind the scenes · Jotanirk",r:["edit"],yt:1},
- {n:"y1",id:"Zu2lcOo9AsQ",vy:23,d:"2026-11-09",t:"Me convertí en un perro",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1}
+ {n:"y1",id:"Zu2lcOo9AsQ",vy:23,d:"2026-11-09",t:"Me convertí en un perro",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
+ {n:"y3",id:"YiMiJBM40EA",vy:22,d:"2026-11-15",t:"La escuela de anomalías",a:"Canal samee Blox · Roblox",ae:"samee Blox channel · Roblox",r:["edit","motion"],yt:1},
+ {n:"yp4",noh:1,id:"cnYI0y1Te78",vy:22,d:"2026-12-18",t:"La torre troll de qué prefieres",a:"Canal SoyPeli · Roblox · versión Navidad",ae:"SoyPeli channel · Roblox · Christmas edition",r:["edit","motion"],yt:1},
+ {n:"ybo",k:"bts",id:"dnnydFq004c",d:"2026-02-01",t:"BTS Obvio Q Si",a:"Detrás de cámara · Jotanirk",ae:"Behind the scenes · Jotanirk",r:["edit"],yt:1}
 ];
 
 /* YouTube Shorts (verticales) */
@@ -293,17 +338,18 @@ const YS = [
  {n:"ya3",id:"H3OoImoRxF8",d:"2026-11-24",t:"Cinturón",a:"Clip de stream · Aitana · Valorant",ae:"Stream clip · Aitana · Valorant",r:["edit"]}
 ];
 
+/* ext:1 = abre en YouTube porque el reclamo de música bloquea el reproductor incrustado */
 /* Empresas: id = YouTube (oculto); ig = Instagram; v = preview local (clips/b-*.mp4); vis = vistas para las tarjetas sin preview */
 const BH = [
- {n:"b-808",clip:1,ig:"DY-wx6wP346",vis:"11",d:"2026-05-25",t:"808 Fest",a:"ENMED · clip del festival",ae:"ENMED · festival clip",r:["ia"],feat:1},
- {n:"bt",id:"lTs8BCdVcco",d:"2026-05-08",t:"Terridata",a:"Pitch institucional · aprobado en 2 alcaldías",ae:"Institutional pitch · approved by 2 city governments",r:["edit","motion"]},
- {n:"b-cir",clip:1,ig:"DYNboLMty_T",vis:"32",d:"2026-05-15",t:"Cirkus",a:"Calzado · campaña Hell of Flowers",ae:"Footwear · Hell of Flowers campaign",r:["edit"]},
+ {n:"b-808",k:"camp",clip:1,ig:"DY-wx6wP346",vis:"11",d:"2026-05-25",t:"808 Fest",a:"ENMED · clip del festival",ae:"ENMED · festival clip",r:["ia"],feat:1},
+ {n:"bt",k:"inst",id:"lTs8BCdVcco",d:"2026-05-08",t:"Terridata",a:"Pitch institucional · aprobado en 2 alcaldías",ae:"Institutional pitch · approved by 2 city governments",r:["edit","motion"]},
+ {n:"b-cir",k:"camp",clip:1,ig:"DYNboLMty_T",vis:"32",d:"2026-05-15",t:"Cirkus",a:"Calzado · campaña Hell of Flowers",ae:"Footwear · Hell of Flowers campaign",r:["edit"]},
 ];
 const B = [
  {n:"b-cm01",id:"XCLwQFo5YhE",ext:1,d:"2025-07-31",t:"Colombiamoda",a:"Reel de pasarela y ciudad",ae:"Runway and city reel",r:["edit","color"]},
  {n:"b-cm02",id:"zDBJFaRoX9M",ext:1,d:"2025-08-01",t:"Colombiamoda",a:"Reel de moda",ae:"Fashion reel",r:["edit","color"]},
- {n:"b-dc02",id:"9sucRBa9rT4",d:"2026-11-10",t:"Don Chinga",a:"Restaurante mexicano · reel",ae:"Mexican restaurant · reel",r:["edit"]},
- {n:"b-dc03",id:"0PP-zBszokE",d:"2026-11-16",t:"Don Chinga",a:"Restaurante mexicano · reel",ae:"Mexican restaurant · reel",r:["edit"]},
+ {n:"b-dc02",id:"9sucRBa9rT4",d:"2026-11-10",t:"Don Chinga",a:"Restaurante mexicano · los platos",ae:"Mexican restaurant · the dishes",r:["edit"]},
+ {n:"b-dc03",id:"0PP-zBszokE",d:"2026-11-16",t:"Don Chinga",a:"Restaurante mexicano · el local en Castilla",ae:"Mexican restaurant · the Castilla location",r:["edit"]},
  {n:"b-esc",clip:1,ig:"DRS8K0mkZkB",vis:"142",d:"2025-11-20",t:"Dr. Escorcia",a:"Cirugía estética · lipopapada",ae:"Cosmetic surgery · chin lipo",r:["edit"]},
  {n:"b-zo9",id:"nEU7TedqmoY",d:"2025-11-06",t:"Rejuvenecimiento facial",te:"Facial rejuvenation",a:"Zoul · cirugía plástica",ae:"Zoul · plastic surgery",r:["edit","motion"]},
  {n:"b-zo8",id:"OQtoUygR_iA",d:"2025-11-06",t:"¿Cuál escojo?",te:"Which one to choose?",a:"Zoul · cirugía plástica",ae:"Zoul · plastic surgery",r:["edit","motion"]},
@@ -319,8 +365,8 @@ const B = [
 /* textos de la interfaz */
 const T = {
  es:{tools:"Premiere Pro · After Effects · Blender · TouchDesigner · DaVinci Resolve (color) · Hasta 6K",title:"Pato Productions — Edición y dirección",back:"← Volver al inicio",d1c:"Dirección · edición · VFX",d1t:"Videos <em>musicales</em>",d2c:"Edición para creadores",d3c:"Reels · campañas",d3t:"Em<em>presas</em>",d4c:"Fan edits · anime · series",d4t:"Proyectos <em>propios</em>",
-  fall:"Todo",klong:"Largos",kshort:"Shorts / Clips",copy:"Copiar",copied:"Copiado",fdir:"Dirección",fedit:"Edición",fmon:"Montaje",sbest:"Selección",snew:"Recientes",work:"Trabajemos <em>juntos</em>",mail:"Correo",
-  ig:"Ver en Instagram",ytx:"Ver en YouTube",play:"Reproducir",views:v=>v+" mil vistas",igviews:"vistas en Instagram",close:"Cerrar ✕",
+  fall:"Todo",klong:"Largos",kcamp:"Campañas y eventos",kinst:"Institucional",prev:"Anterior",next:"Siguiente",kshort:"Shorts / Clips",copy:"Copiar",copied:"Copiado",fdir:"Dirección",fedit:"Edición",fmon:"Montaje",sbest:"Selección",snew:"Recientes",work:"Trabajemos <em>juntos</em>",mail:"Correo",
+  ig:"Ver en Instagram",ytx:"Ver en YouTube",play:"Reproducir",views:v=>v+" mil vistas",close:"Cerrar ✕",
   mes:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
   rl:{dir:"Dirección",edit:"Edición",vfx:"VFX",color:"Color",mon:"Montaje",cam:"Segunda cámara",motion:"Motion graphics",ia:"Edición con IA",subs:"Subtítulos ES/EN"},
   txt:{hall:["Edición <em>&amp;</em> dirección","Escoge qué quieres ver."],
@@ -328,11 +374,11 @@ const T = {
    youtube:["Edición para <em>YouTube</em>","Edición, motion graphics, shorts, vlogs y detrás de cámaras para creadores de contenido."],
    propios:["Proyectos <em>propios</em>","Fan edits sobre anime, cine y series, hechos con material de terceros."],
    empresas:["Contenido para <em>marcas</em>","Reels, campañas e institucional: no solo mostrar el producto, sino que el público quiera ser parte de la marca."]}},
- en:{tools:"Premiere Pro · After Effects · Blender · TouchDesigner · DaVinci Resolve (color) · Up to 6K",title:"Pato Productions — Video Editor & Director",back:"← Back to start",d1c:"Direction · editing · VFX",d1t:"Music <em>videos</em>",d2c:"Editing for creators",d3c:"Reels · campaigns",d3t:"<em>Brands</em>",d4c:"Fan edits · anime · series",d4t:"Personal <em>projects</em>",
-  fall:"All",klong:"Long-form",kshort:"Shorts / Clips",copy:"Copy",copied:"Copied",fdir:"Direction",fedit:"Editing",fmon:"Assembly",sbest:"Selected",snew:"Recent",work:"Let’s work <em>together</em>",mail:"Email",
-  ig:"View on Instagram",ytx:"Watch on YouTube",play:"Play",views:v=>v+"K views",igviews:"Instagram views",close:"Close ✕",
+ en:{tools:"Premiere Pro · After Effects · Blender · TouchDesigner · DaVinci Resolve (color) · Up to 6K",title:"Pato Productions — Video Editor & Director",back:"← Back to home",d1c:"Direction · editing · VFX",d1t:"Music <em>videos</em>",d2c:"Editing for creators",d3c:"Reels · campaigns",d3t:"<em>Brands</em>",d4c:"Fan edits · anime · series",d4t:"Personal <em>projects</em>",
+  fall:"All",klong:"Long-form",kcamp:"Campaigns & events",kinst:"Corporate",prev:"Previous",next:"Next",kshort:"Shorts / Clips",copy:"Copy",copied:"Copied",fdir:"Direction",fedit:"Editing",fmon:"Cut / Montage",sbest:"Selected",snew:"Recent",work:"Let’s work <em>together</em>",mail:"Email",
+  ig:"View on Instagram",ytx:"Watch on YouTube",play:"Play",views:v=>v+"K views",close:"Close ✕",
   mes:["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],
-  rl:{dir:"Direction",edit:"Editing",vfx:"VFX",color:"Color",mon:"Assembly",cam:"Second camera",motion:"Motion graphics",ia:"AI editing",subs:"ES/EN captions"},
+  rl:{dir:"Direction",edit:"Editing",vfx:"VFX",color:"Color",mon:"Cut / Montage",cam:"Second camera",motion:"Motion graphics",ia:"AI editing",subs:"ES/EN captions"},
   txt:{hall:["Editing <em>&amp;</em> direction","Choose what you want to see."],
    musica:["Music <em>videos</em>","Direction, editing, visual effects and color for urban music."],
    youtube:["Editing for <em>YouTube</em>","Editing, motion graphics, shorts, vlogs and behind-the-scenes for content creators."],
@@ -346,109 +392,129 @@ let L=(()=>{const q=new URLSearchParams(location.search).get("lang");if(q==="en"
   return (navigator.language||"es").toLowerCase().startsWith("es")?"es":"en";})();
 
 const fmt=d=>{const [y,m]=d.split("-");return `${T[L].mes[+m-1]} ${y}`;};
-const card=(p,url,where,media)=>`<article data-ext="${p.ext?1:""}" data-k="${p.k||""}" class="piece${p.feat?" feature":""}${p.yt?" yt":""}" data-r="${p.r.join(" ")}" data-d="${p.d}">
-    ${url?`<a class="screen" href="${url}" target="_blank" rel="noopener" aria-label="${p.t}, ${where}">${media}${p.vy?`<span class="views">${T[L].views(p.vy)}</span>`:""}<span class="open">${where} ↗</span></a>`:`<div class="screen">${media}</div>`}
+const card=(p,url,where,media,kind)=>{const t=L==="en"&&p.te?p.te:p.t,vw=p.vy||p.vis;return `<article data-ext="${p.ext?1:""}" data-kind="${p.k||kind}" class="piece${p.feat?" feature":""}${p.yt?" yt":""}" data-r="${p.r.join(" ")}" data-d="${p.d}">
+    ${url?`<a class="screen" href="${url}" target="_blank" rel="noopener" aria-label="${t}, ${where}">${media}<span class="open">${where===T[L].play?"▶\uFE0E "+where:where+" ↗"}</span></a>`:`<div class="screen">${media}</div>`}
     <div class="meta">
-      <h2>${L==="en"&&p.te?p.te:p.t}</h2><span class="date">${fmt(p.d)}</span>
+      <h2>${t}</h2><span class="date">${fmt(p.d)}${vw?`<b>${T[L].views(vw)}</b>`:""}</span>
       <p class="artist">${L==="en"&&p.ae?p.ae:p.a}</p>
       <ul class="roles">${p.r.map(r=>`<li class="${r}">${T[L].rl[r]}</li>`).join("")}</ul>
     </div>
-  </article>`;
-const render=list=>list.filter(p=>!p.noclip||p.id).map(p=>{
+  </article>`;};
+const thumb=id=>`<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" data-id="${id}" onerror="smaller(this)" onload="if(this.naturalWidth===120)smaller(this)" alt="" loading="lazy">`;
+/* si YouTube no tiene la miniatura grande, prueba la mediana y luego la pequeña */
+const smaller=i=>{const q=["maxresdefault","sddefault","hqdefault"],n=q.findIndex(x=>i.src.includes(x))+1;if(n<q.length)i.src=`https://i.ytimg.com/vi/${i.dataset.id}/${q[n]}.jpg`;};
+const render=(list,kind)=>list.map(p=>{
   const t=T[L];
   const url=p.id?"https://www.youtube.com/watch?v="+p.id:(p.v||(p.ig?"https://www.instagram.com/p/"+p.ig+"/":""));
   const where=p.ig&&!p.id?t.ig:p.ext?t.ytx:t.play;
-  if(p.vis&&p.clip) return card(p,url,where,`<video src="clips/${p.n}.mp4" poster="clips/${p.n}.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="views">${t.views(p.vis)}</span>`);
-  if(p.vis) return card(p,url,where,`<div class="stat"><b>${L==="en"?p.vis+"K":p.vis+" mil"}</b><small>${t.igviews}</small></div>`);
-  const thumb=p.id?`<img src="https://i.ytimg.com/vi/${p.id}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${p.id}/hqdefault.jpg'" onload="if(this.naturalWidth===120)this.src='https://i.ytimg.com/vi/${p.id}/hqdefault.jpg'" alt="" loading="lazy">`:"";
-  if(p.yt&&p.id) return card(p,url,where,thumb+(p.noclip||p.noh?"":`<video class="hov" src="clips/${p.n}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>`));
-  const media=p.noclip?`<img src="https://i.ytimg.com/vi/${p.id}/hqdefault.jpg" alt="" loading="lazy">`
-    :`<video src="clips/${p.n}.mp4" poster="clips/${p.n}.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>`;
-  return card(p,url,where,media);}).join("");
+  const media=p.yt?thumb(p.id)+(p.noh?"":`<video class="hov" src="clips/${p.n}.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>`)
+    :`<video src="clips/${p.n}.mp4" poster="clips/${p.n}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>`;
+  return card(p,url,where,media,kind);}).join("");
 
-/* solo se reproducen los loops visibles, para que la página no pese */
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const pr=v.play();if(pr)pr.catch(()=>{});}else v.pause();}),{threshold:.25});
+/* solo se descargan y reproducen los loops visibles, para que la página no pese; con "reducir movimiento" quedan las portadas */
+const still=matchMedia("(prefers-reduced-motion:reduce)");
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!still.matches){const pr=v.play();if(pr)pr.catch(()=>{});}else v.pause();}),{threshold:.25});
 document.querySelectorAll(".door video").forEach(v=>io.observe(v));
 
-const GRIDS=[["grid",P],["grid-yt",Y],["grid-ys",YS],["grid-edits",E],["grid-bh",BH],["grid-b",B]];
-const renderAll=()=>{
-  GRIDS.forEach(([id,list])=>{const g=document.getElementById(id);g.querySelectorAll("video").forEach(v=>io.unobserve(v));g.innerHTML=render(list);});
-  document.querySelectorAll(".grid").forEach(g=>[...g.children].forEach((el,i)=>{el.dataset.i=i;}));
-  document.querySelectorAll(".screen video:not(.hov)").forEach(v=>io.observe(v));
-  document.querySelectorAll("a.screen").forEach(a=>{const v=a.querySelector("video.hov");if(!v)return;
-    a.addEventListener("mouseenter",()=>{const pr=v.play();if(pr)pr.catch(()=>{});});
-    a.addEventListener("mouseleave",()=>{v.pause();});});
-  document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"));
-  document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s==="best"));
-  filterYt(kind);
+/* cada sección se dibuja al abrirla; tercer valor = grupo por defecto para el filtro */
+const SECTIONS={musica:[["grid",P,""]],youtube:[["grid-yt",Y,"long"],["grid-ys",YS,"short"]],empresas:[["grid-bh",BH,""],["grid-b",B,"reel"]],propios:[["grid-edits",E,""]]};
+const state={};Object.keys(SECTIONS).forEach(v=>{state[v]={f:"all",s:"best"};});
+const drawn=new Set();
+const draw=v=>{
+  if(!SECTIONS[v]||drawn.has(v))return;
+  drawn.add(v);
+  SECTIONS[v].forEach(([id,list,kind])=>{
+    const g=document.getElementById(id);g.querySelectorAll("video").forEach(x=>io.unobserve(x));g.innerHTML=render(list,kind);
+    [...g.children].forEach((el,i)=>{el.dataset.i=i;});
+    g.querySelectorAll("video.hov").forEach(x=>{const a=x.closest("a");
+      a.addEventListener("mouseenter",()=>{if(still.matches)return;const pr=x.play();if(pr)pr.catch(()=>{});});
+      a.addEventListener("mouseleave",()=>x.pause());});
+  });
+  apply(v);
 };
 
-/* filtros de YouTube: Todo, Largos, Shorts / Clips y BTS */
-let kind="all";
-const filterYt=k=>{
-  kind=k;
-  document.querySelectorAll("button[data-k]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===k));
-  [["grid-yt","long"],["grid-ys","short"]].forEach(([id,def])=>{
+/* filtros y orden de cada sección */
+const apply=v=>{
+  const {f,s}=state[v],best=s==="best";
+  document.querySelectorAll(`[data-view="${v}"] [data-f],[data-view="${v}"] [data-s]`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f||b.dataset.s===s));
+  SECTIONS[v].forEach(([id])=>{
     const g=document.getElementById(id);let n=0;
-    [...g.children].forEach(el=>{const on=k==="all"||(el.dataset.k||def)===k;el.hidden=!on;if(on)n++;});
+    [...g.children].sort((x,y)=>best?x.dataset.i-y.dataset.i:y.dataset.d.localeCompare(x.dataset.d)).forEach(el=>{
+      const on=f==="all"||el.dataset.kind===f||el.dataset.r.split(" ").includes(f);
+      el.hidden=!on;if(on)n++;
+      el.classList.toggle("feature",best&&el.dataset.i==="0");g.appendChild(el);
+      const x=el.querySelector("video:not(.hov)");if(x){io.unobserve(x);io.observe(x);}
+    });
     g.hidden=!n;
   });
 };
-document.querySelectorAll("button[data-k]").forEach(b=>b.addEventListener("click",()=>filterYt(b.dataset.k)));
-
-document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  const f=b.dataset.f;
-  document.querySelectorAll("#grid .piece").forEach(el=>{el.hidden=f!=="all"&&!el.dataset.r.split(" ").includes(f);});
-}));
-document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  const byDate=b.dataset.s==="new";
-  document.querySelectorAll(".grid").forEach(g=>{
-    [...g.children].sort((x,y)=>byDate?y.dataset.d.localeCompare(x.dataset.d):x.dataset.i-y.dataset.i)
-      .forEach(el=>{el.classList.toggle("feature",!byDate&&el.dataset.i==="0");g.appendChild(el);});
-  });
+document.querySelectorAll("[data-f],[data-s]").forEach(b=>b.addEventListener("click",()=>{
+  const v=b.closest("[data-view]").dataset.view;
+  if(b.dataset.f)state[v].f=b.dataset.f;else state[v].s=b.dataset.s;
+  apply(v);
 }));
 
 /* antesala: #musica, #youtube, #empresas o #propios; sin hash se muestra la puerta de entrada */
 const view=()=>["#musica","#youtube","#empresas","#propios"].includes(location.hash)?location.hash.slice(1):"hall";
-const heads=()=>{const v=view();document.getElementById("h1").innerHTML=T[L].txt[v][0];document.getElementById("disc").textContent=T[L].txt[v][1];};
+const heads=()=>{const v=view();document.getElementById("h1").innerHTML=T[L].txt[v][0];document.getElementById("disc").textContent=T[L].txt[v][1];
+  document.title=v==="hall"?T[L].title:document.getElementById("h1").textContent+" — Pato Productions";};
 const route=()=>{
   const v=view();
   document.querySelectorAll("[data-view]").forEach(el=>{el.hidden=el.dataset.view!==v;});
-  heads();
+  draw(v);heads();
   document.querySelector(".back").hidden=v==="hall";
   scrollTo(0,0);
 };
 
 const setLang=l=>{
-  L=l;document.documentElement.lang=l;document.title=T[l].title;
+  L=l;document.documentElement.lang=l;
   document.querySelectorAll("[data-i]").forEach(el=>{el.innerHTML=T[l][el.dataset.i];});
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
   lb.querySelector(".lb-close").textContent=T[l].close;
+  [["prev","← "+T[l].prev],["next",T[l].next+" →"]].forEach(([c,x])=>{lb.querySelector(".lb-"+c).textContent=x;});
   document.querySelectorAll(".copy").forEach(c=>{c.textContent=T[l].copy;});
   try{localStorage.setItem("lang",l);}catch(e){}
   const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u);
-  renderAll();heads();
+  drawn.clear();draw(view());heads();
 };
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 
-const lb=document.createElement("div");lb.className="lb";lb.hidden=true;
-lb.innerHTML='<button class="lb-close" type="button">Cerrar ✕</button><div class="lb-box"></div>';
+/* reproductor: título, rol y paso al siguiente video visible de la sección */
+const lb=document.createElement("div");lb.className="lb";lb.hidden=true;lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-labelledby","lb-t");
+lb.innerHTML='<div class="lb-top"><div class="lb-info"><div class="lb-t" id="lb-t"></div><div class="lb-r"></div></div><button class="lb-close" type="button"></button></div><div class="lb-mid"><div class="lb-box"></div></div><div class="lb-nav"><button class="lb-prev" type="button"></button><span class="lb-n"></span><button class="lb-next" type="button"></button></div>';
 document.body.appendChild(lb);
-const closeLb=()=>{lb.hidden=true;lb.querySelector(".lb-box").innerHTML="";};
-lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("lb-close"))closeLb();});
-addEventListener("keydown",e=>{if(e.key==="Escape")closeLb();});
-document.addEventListener("click",e=>{
-  const a=e.target.closest("a.screen");if(!a)return;
-  if(a.closest("article").dataset.ext)return;
-  const m=a.href.match(/watch\?v=([\w-]+)/);const local=/\.mp4$/.test(a.getAttribute("href"));if(!m&&!local)return;
-  e.preventDefault();
-  const box=lb.querySelector(".lb-box");
+let queue=[],at=0,opener=null;
+const plays=a=>!a.closest("article").dataset.ext&&/watch\?v=|\.mp4$/.test(a.getAttribute("href"));
+const show=i=>{
+  at=(i+queue.length)%queue.length;
+  const a=queue[at],art=a.closest("article"),title=art.querySelector("h2").textContent,m=a.href.match(/watch\?v=([\w-]+)/),box=lb.querySelector(".lb-box");
+  lb.querySelector(".lb-t").textContent=title;
+  lb.querySelector(".lb-r").textContent=[...art.querySelectorAll(".roles li")].map(x=>x.textContent).join(" · ");
+  lb.querySelector(".lb-n").textContent=`${at+1} / ${queue.length}`;
   box.classList.toggle("v",!!a.closest(".vert"));
-  box.innerHTML=m?`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`
+  box.innerHTML=m?`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`
     :`<video src="${a.getAttribute("href")}" controls autoplay playsinline></video>`;
-  lb.hidden=false;
+  box.firstChild.title=title;
+};
+const wrap=document.querySelector(".wrap");
+const closeLb=()=>{if(lb.hidden)return;lb.hidden=true;lb.querySelector(".lb-box").innerHTML="";wrap.inert=false;document.documentElement.style.overflow="";if(opener)opener.focus({preventScroll:true});};
+lb.addEventListener("click",e=>{
+  if(e.target.closest(".lb-prev"))show(at-1);
+  else if(e.target.closest(".lb-next"))show(at+1);
+  else if(e.target===lb||e.target.matches(".lb-close,.lb-mid"))closeLb();
+});
+addEventListener("keydown",e=>{
+  if(lb.hidden)return;
+  if(e.key==="Escape")closeLb();
+  else if(e.target.tagName!=="VIDEO"&&e.key==="ArrowLeft")show(at-1);
+  else if(e.target.tagName!=="VIDEO"&&e.key==="ArrowRight")show(at+1);
+});
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a.screen");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!plays(a))return;
+  e.preventDefault();
+  queue=[...document.querySelectorAll("a.screen")].filter(x=>x.offsetParent&&plays(x));
+  opener=a;lb.hidden=false;wrap.inert=true;document.documentElement.style.overflow="hidden";
+  show(queue.indexOf(a));lb.querySelector(".lb-close").focus();
 });
 
 /* copiar correo y Discord */
@@ -463,7 +529,7 @@ document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",a
   clearTimeout(c._t);c._t=setTimeout(()=>{c.classList.remove("ok");c.textContent=T[L].copy;},1800);
 }));
 
-addEventListener("hashchange",route);
+addEventListener("hashchange",()=>{closeLb();route();});
 setLang(L);route();
 </script>
 
